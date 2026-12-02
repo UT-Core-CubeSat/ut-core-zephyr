@@ -1,3 +1,4 @@
 logs/
 __pycache__
 *.csv
+secrets.h
