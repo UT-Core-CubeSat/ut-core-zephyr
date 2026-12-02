@@ -55,9 +55,18 @@ jobs:
       # actions/cache automatically saves the paths above at the end of
       # this job, so the next run (or a changed west.yml) will populate
       # a fresh cache entry.
+      # `west sdk install` asks GitHub's API for the SDK release list. Without
+      # a login that call shares a 60/hour limit with every job on the runner's
+      # IP address, so it often fails. The .netrc file makes it use this
+      # workflow's GITHUB_TOKEN instead (only for api.github.com).
       - name: Set up Zephyr
         if: steps.cache.outputs.cache-hit != 'true'
-        run: make setup
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf 'machine api.github.com\nlogin x-access-token\npassword %s\n' "$GH_TOKEN" > ~/.netrc
+          chmod 600 ~/.netrc
+          make setup
 
   # ---------------------------------------------------------------------
   # BUILD JOB (matrix)
