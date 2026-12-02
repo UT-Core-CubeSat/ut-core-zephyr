@@ -33,3 +33,4 @@ zephyr-sdk*/
 *.ignore
 *.ignore.*
 apps/COMMS/external_documents/
+tools/arduino/cdh_bridge/secrets.h

@@ -23,7 +23,7 @@ payload data down.
   Every downlink packet carries the callsign **K7UTS** in a secondary header. None of it has run on hardware, and the
   supervisor only reports (no reset yet). Next is stage 4, security ([PLANNED.md](PLANNED.md) section 3).
 - **Radio driver: complete enough for the MVP**, tested against a software radio model. The continuous-wave test and
-  PM action are stubs. Its profile table is an empty placeholder until Silicon Labs WDS output exists.
+  PM action are stubs. Its 9.6k profile is a Silicon Labs WDS export (Si4463 Rev B1, never run on a radio).
 - **Tests:** 176 firmware host tests and 27 radio driver tests, all passing on `native_sim`.
 - **Hardware does not exist yet** (at least 2 months away). Nothing has run on a real board or radio. The pins, CAN
   setup and `prj.conf` hold placeholder values copied from CDH. Every placeholder and unconfirmed assumption is

@@ -18,7 +18,7 @@ checked. Radio facts come from the RFM26W datasheet and AN625 (Si446x API descri
 | Firmware | **Stage 3b of 7 done, so the MVP firmware (stages 0 to 3) is complete.** The link-layer codecs, the pipeline against the radio driver (PING), the CAN_CMD path (uplink policy, CAN bridge, CAN ping and pong, answers back down on 0x020), the telemetry cache, periodic TLM (0x020) and beacon (0x021), the CAN heartbeat, the scheduler and the thread supervisor exist and are tested, including end to end through the radio model with a fake CAN bus. Every downlink packet carries the callsign K7UTS. `src/main.c` starts the radio and the `uplink`, `radio_tx`, `can_proc`, `scheduler` and `watchdog` threads. CDH answers `OP_PING` with `OP_PONG`. Nothing has run on hardware. The supervisor only reports: no reset yet (stage 7) |
 | Radio driver | Complete enough for the MVP: SPI command layer, start/shutdown/configure, block TX and RX through the FIFOs with nIRQ handling in its own work queue, RSSI, statistics. Stubs: the continuous-wave test and the PM action (phase 4) |
 | Tests | 176 firmware host tests (`apps/tests/commsTest`) and 27 radio driver tests (`apps/tests/rfm26wEmulTest`), all passing on `native_sim` |
-| Hardware | Not available for at least 2 months. Nothing has run on a real board or radio. The radio profile table is an empty placeholder until WDS output exists (section 5.4) |
+| Hardware | Not available for at least 2 months. Nothing has run on a real board or radio. The 9.6k radio profile is a WDS export for a Si4463 Rev B1 (section 5.4), never run on a radio. The chip revision, crystal and RF settings still need confirming on the board |
 | Next | **Stage 4**: SDLS AES-GCM, replay window (section 3). Needs the replay counter storage (open item 1) and key provisioning (open item 5). Also to confirm: the beacon period and contents, still placeholders (open item 3) |
 
 ## 2. Firmware stages
@@ -366,7 +366,7 @@ Every one of these is a guess or an unmade decision. Change it in the file named
 | Beacon contents | health record, CDH and EPS heartbeats | `app/tlm.c` | needs the user | 3 |
 | Telemetry age limit | 60 s | `comms_config.h` `COMMS_TLM_MAX_AGE_MS` | slowest board period unknown | |
 | Radio reference clock | 30 MHz crystal, **assumed** | `boards/ut_core.overlay` `xo-frequency-hz` | check the module | 24 |
-| Radio profile table | empty placeholder | `drivers/rfm26w/src/rfm26w_profiles.c` | needs WDS output | 20 |
+| Radio profile table | WDS export 2026-12-02: Si4463 **Rev B1** (unconfirmed), 30 MHz (20 ppm), 2GFSK 9.6 ksps, deviation 4.8 kHz, RX filter 41.32 kHz, AFC on, 433.92 MHz. Field 1 length 64 (WDS rejects 223, overridden by TX_LEN/RX_LEN) | `drivers/rfm26w/src/rfm26w_profiles.c`, export kept in `drivers/rfm26w/profiles/` | working values for the bench, to confirm on the board | 7, 20 |
 | Radio pins, chip select | invented (PA0, PA1, PA2) | `boards/ut_core.overlay` | the schematic | |
 | CAN pins and node | copied from CDH | `board_config.h`, overlay | the schematic | |
 | Thread stacks, queue lengths, health timeouts | guesses | `board_config.h` | measure | |
@@ -672,7 +672,7 @@ Decisions and unknowns, numbered (code comments cite these numbers).
     variant is on the board, because it limits the usable frequencies, including the bench frequency.
 19. **Ground radio hardware.** Not known yet. It is attached to a Raspberry Pi. The ground software is custom.
 20. **WDS workflow** for the RFM26W (sections 5.3 and 5.4): whether the WDS tool is usable in the build or the
-    properties are written by hand from AN625. The driver is written and waits for the real profile table.
+    properties are written by hand from AN625. **Answered 2026-12-02:** WDS 3.2.11.0 (Radio Configuration Application) is usable. The 9.6k table is in `rfm26w_profiles.c`, the full export in `drivers/rfm26w/profiles/radio_config_gfsk_9k6_433.h`. Its sync word is programmed as `58 F3 3F B8` (per-byte bit reversal, to confirm on the air, open item 13). Not run on a radio: the emulator tests use their own small table, so only a build and a table-structure check cover this one. Regenerate if `PART_INFO` shows a different revision, the crystal differs, or the deviation, bandwidth or AFC change (open item 7).
 21. AX.25 vs CCSDS framing, revisit if direct compatibility with standard amateur 9k6 stations matters (PROTOCOL.md
     section 13).
 22. **`rfm26w_send()` during a reception.** Implemented as: wait for a block already being received, then give up
