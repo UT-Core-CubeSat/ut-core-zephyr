@@ -1,0 +1,38 @@
+{"t": 1796422345.626, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 72, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422345.638, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422346.709, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 73, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422347.682, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 74, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422348.804, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 75, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422349.623, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 76, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422351.058, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 77, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422351.058, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422351.773, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 78, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422352.798, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 79, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422353.719, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 80, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422354.642, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 81, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422355.767, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 82, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422355.767, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422356.689, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 83, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422357.611, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 84, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422358.634, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 85, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422359.658, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 86, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422360.682, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 87, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422360.682, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422361.603, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 88, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422362.627, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 89, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422363.549, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 90, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422364.573, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 91, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422365.6, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 92, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422365.6, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422366.621, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 93, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422367.748, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 94, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422368.566, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 95, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422369.592, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 96, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422370.616, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 97, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422370.616, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422371.537, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 98, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422372.561, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 99, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422373.584, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 100, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422374.505, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 101, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422375.531, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 102, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422375.531, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}

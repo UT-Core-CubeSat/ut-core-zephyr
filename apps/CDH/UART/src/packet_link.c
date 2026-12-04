@@ -196,3 +196,27 @@ size_t pkt_status_pack(uint8_t *out, uint32_t uptime_s, uint8_t state, uint8_t e
 
     return PKT_STATUS_BLOCK_LEN;
 }
+
+size_t pkt_can_tlm_pack(uint8_t *out, size_t cap, uint8_t src, uint16_t op, uint32_t ts_ms,
+                        const uint8_t *data, size_t len)
+{
+    if (len > PKT_CAN_TLM_MAX_DATA)
+    {
+        len = PKT_CAN_TLM_MAX_DATA;
+    }
+    if (cap < PKT_CAN_TLM_HDR_LEN + len)
+    {
+        return 0;
+    }
+
+    out[0] = PKT_TLM_CAN_FRAME;
+    out[1] = src;
+    pkt_put_u16(&out[2], op);
+    pkt_put_u32(&out[4], ts_ms);
+    for (size_t i = 0; i < len; i++)
+    {
+        out[PKT_CAN_TLM_HDR_LEN + i] = data[i];
+    }
+
+    return PKT_CAN_TLM_HDR_LEN + len;
+}

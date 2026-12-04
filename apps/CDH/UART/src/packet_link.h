@@ -71,6 +71,11 @@ extern "C" {
 #define PKT_CMD_STATUS_REQ 0x02U  /**< no args                                        */
 #define PKT_CMD_SET_SETTING 0x03U /**< setting_id (u8), value (u16)                   */
 #define PKT_CMD_STREAM_CTRL 0x04U /**< enable (u8), period_ms (u16)                   */
+#define PKT_CMD_SET_LED 0x05U     /**< led (u8, 0..2), state (u8, 0 off / 1 on)       */
+#define PKT_CMD_CAN_FWD 0x06U     /**< enable (u8), op_min (u16), op_max (u16)        */
+#define PKT_CMD_TLM_CTRL 0x07U    /**< tlm_id (u8), period_ms (u16), 0 = off          */
+#define PKT_CMD_GET_TLM 0x08U     /**< tlm_id (u8); response data = that item's block */
+#define PKT_CMD_GET_CAN 0x09U     /**< src (u8, 0xFF = any), op (u16); latest frame   */
 
 /** Response status codes (payload byte 1 of a RESPONSE frame). */
 #define PKT_STATUS_OK 0x00U
@@ -78,9 +83,23 @@ extern "C" {
 #define PKT_STATUS_BAD_ARGS 0x02U
 #define PKT_STATUS_BUSY 0x03U
 #define PKT_STATUS_BAD_SETTING 0x04U
+#define PKT_STATUS_NOT_FOUND 0x05U /**< nothing cached or matching the request */
 
 /** Telemetry IDs (payload byte 0 of a TELEMETRY frame). */
 #define PKT_TLM_STATUS 0x01U
+#define PKT_TLM_CAN_FRAME 0x10U   /**< a CAN frame CDH received, forwarded as-is        */
+#define PKT_TLM_SETTINGS 0x20U    /**< runtime settings: 3 x u16                         */
+#define PKT_TLM_LINK_STATS 0x21U  /**< UART link counters, see main.c                    */
+
+/** Shortest period a telemetry item may be streamed at. */
+#define PKT_MIN_TLM_PERIOD_MS 100U
+
+/**
+ * CAN_FRAME telemetry payload: [tlm_id, src, op (u16), cdh_uptime_ms (u32), data...].
+ * The data length is whatever remains of the frame. Data beyond the maximum is cut off.
+ */
+#define PKT_CAN_TLM_HDR_LEN 8U
+#define PKT_CAN_TLM_MAX_DATA (PKT_MAX_PAYLOAD - PKT_CAN_TLM_HDR_LEN)
 
 /** Status block: uptime_s (u32), state (u8), error_flags (u8). */
 #define PKT_STATUS_BLOCK_LEN 6U
@@ -189,6 +208,20 @@ bool pkt_parser_next(pkt_parser_t *p, pkt_frame_t *out);
  * @return PKT_STATUS_BLOCK_LEN.
  */
 size_t pkt_status_pack(uint8_t *out, uint32_t uptime_s, uint8_t state, uint8_t error_flags);
+
+/**
+ * @brief Pack a CAN_FRAME telemetry payload (including the tlm_id byte), big-endian.
+ * @param out   Destination. Must not be NULL.
+ * @param cap   Size of @p out.
+ * @param src   CAN source node.
+ * @param op    CAN opcode (12 bits).
+ * @param ts_ms CDH uptime when the frame was received.
+ * @param data  CAN payload (may be NULL if @p len is 0).
+ * @param len   CAN payload length. Anything above PKT_CAN_TLM_MAX_DATA is truncated.
+ * @return Bytes written, or 0 if @p cap is too small.
+ */
+size_t pkt_can_tlm_pack(uint8_t *out, size_t cap, uint8_t src, uint16_t op, uint32_t ts_ms,
+                        const uint8_t *data, size_t len);
 
 #ifdef __cplusplus
 }

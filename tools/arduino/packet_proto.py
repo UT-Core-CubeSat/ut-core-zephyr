@@ -21,6 +21,9 @@ MAX_PAYLOAD = 64
 HEADER_LEN = 6   # sync(2) + flags + length + type + seq
 CRC_LEN = 2
 MIN_STREAM_PERIOD_MS = 100
+MIN_TLM_PERIOD_MS = 100
+CAN_TLM_HDR_LEN = 8          # tlm_id, src, op(2), cdh_uptime_ms(4)
+CAN_TLM_MAX_DATA = MAX_PAYLOAD - CAN_TLM_HDR_LEN
 
 
 class MsgType(IntEnum):
@@ -34,6 +37,11 @@ class Cmd(IntEnum):
     STATUS_REQ = 0x02
     SET_SETTING = 0x03
     STREAM_CTRL = 0x04
+    SET_LED = 0x05
+    CAN_FWD = 0x06      # enable u8, op_min u16, op_max u16
+    TLM_CTRL = 0x07     # tlm_id u8, period_ms u16 (0 = off)
+    GET_TLM = 0x08      # tlm_id u8
+    GET_CAN = 0x09      # src u8 (0xFF = any), op u16
 
 
 class Status(IntEnum):
@@ -42,10 +50,14 @@ class Status(IntEnum):
     BAD_ARGS = 0x02
     BUSY = 0x03
     BAD_SETTING = 0x04
+    NOT_FOUND = 0x05
 
 
 class Tlm(IntEnum):
     STATUS = 0x01
+    CAN_FRAME = 0x10    # a CAN frame CDH received: src, op, cdh_uptime_ms, data
+    SETTINGS = 0x20
+    LINK_STATS = 0x21
 
 
 # Status block: uptime_s (u32), state (u8), error_flags (u8). Placeholder until CDH data is defined.
@@ -170,3 +182,26 @@ def parse_status_block(data: bytes) -> dict:
         raise ValueError("status block too short")
     uptime_s, state, error_flags = struct.unpack(STATUS_BLOCK_FMT, data[:STATUS_BLOCK_LEN])
     return {"uptime_s": uptime_s, "state": state, "error_flags": error_flags}
+
+
+def cmd_can_fwd(seq: int, enable: bool, op_min: int = 0, op_max: int = 0xFFF) -> bytes:
+    return build_frame(MsgType.COMMAND, seq,
+                       bytes([Cmd.CAN_FWD]) + struct.pack(">BHH", 1 if enable else 0, op_min, op_max))
+
+
+def cmd_tlm_ctrl(seq: int, tlm_id: int, period_ms: int) -> bytes:
+    return build_frame(MsgType.COMMAND, seq,
+                       bytes([Cmd.TLM_CTRL]) + struct.pack(">BH", tlm_id, period_ms))
+
+
+def build_can_tlm(src: int, op: int, ts_ms: int, data: bytes) -> bytes:
+    """CAN_FRAME telemetry payload (with tlm_id), matching pkt_can_tlm_pack() in C."""
+    return bytes([Tlm.CAN_FRAME, src]) + struct.pack(">HI", op, ts_ms) + data[:CAN_TLM_MAX_DATA]
+
+
+def parse_can_block(block: bytes) -> dict:
+    """Parse a CAN_FRAME block WITHOUT its tlm_id byte: [src, op(2), ts_ms(4), data...]."""
+    if len(block) < CAN_TLM_HDR_LEN - 1:
+        raise ValueError("CAN frame block too short")
+    src, op, ts_ms = struct.unpack(">BHI", block[:7])
+    return {"src": src, "op": op, "ts_ms": ts_ms, "data": bytes(block[7:])}

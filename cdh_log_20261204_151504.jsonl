@@ -1,0 +1,86 @@
+{"t": 1796422504.588, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 232, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422504.596, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 0, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422505.187, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 233034, "raw": "0000"}
+{"t": 1796422505.582, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 233, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422506.194, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 234036, "raw": "0000"}
+{"t": 1796422506.194, "kind": "can", "name": "OP_SOH_GNSS", "op": 1025, "src": 6, "cdh_ms": 234037, "raw": "0000000001010000"}
+{"t": 1796422506.194, "kind": "can", "name": "OP_GNSS_POS", "op": 769, "src": 6, "cdh_ms": 234038, "lat_deg": 0.0, "lon_deg": 0.0, "alt_m": 0.0}
+{"t": 1796422506.195, "kind": "can", "name": "OP_GNSS_VEL", "op": 770, "src": 6, "cdh_ms": 234039, "vx_cm_s": 0, "vy_cm_s": 0, "vz_cm_s": 0}
+{"t": 1796422506.577, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 234, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422507.181, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 235038, "raw": "0000"}
+{"t": 1796422507.576, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 235, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422508.178, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 236039, "raw": "0000"}
+{"t": 1796422508.569, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 236, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422509.175, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 237041, "raw": "0000"}
+{"t": 1796422509.564, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 237, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422509.571, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 8, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422510.185, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 238042, "raw": "0000"}
+{"t": 1796422510.698, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 238, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422511.209, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 239044, "raw": "0000"}
+{"t": 1796422511.209, "kind": "can", "name": "OP_SOH_GNSS", "op": 1025, "src": 6, "cdh_ms": 239045, "raw": "0000000001010000"}
+{"t": 1796422511.209, "kind": "can", "name": "OP_GNSS_POS", "op": 769, "src": 6, "cdh_ms": 239046, "lat_deg": 0.0, "lon_deg": 0.0, "alt_m": 0.0}
+{"t": 1796422511.209, "kind": "can", "name": "OP_GNSS_VEL", "op": 770, "src": 6, "cdh_ms": 239047, "vx_cm_s": 0, "vy_cm_s": 0, "vz_cm_s": 0}
+{"t": 1796422511.823, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 239, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422512.233, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 240046, "raw": "0000"}
+{"t": 1796422512.745, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 240, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422513.36, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 241048, "raw": "0000"}
+{"t": 1796422513.564, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 241, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422514.178, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 242049, "raw": "0000"}
+{"t": 1796422514.552, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 242, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422514.552, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 16, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422515.206, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 243051, "raw": "0000"}
+{"t": 1796422515.611, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 243, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422516.226, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 244052, "raw": "0000"}
+{"t": 1796422516.226, "kind": "can", "name": "OP_SOH_GNSS", "op": 1025, "src": 6, "cdh_ms": 244053, "raw": "0000000001010000"}
+{"t": 1796422516.227, "kind": "can", "name": "OP_GNSS_POS", "op": 769, "src": 6, "cdh_ms": 244054, "lat_deg": 0.0, "lon_deg": 0.0, "alt_m": 0.0}
+{"t": 1796422516.227, "kind": "can", "name": "OP_GNSS_VEL", "op": 770, "src": 6, "cdh_ms": 244055, "vx_cm_s": 0, "vy_cm_s": 0, "vz_cm_s": 0}
+{"t": 1796422516.636, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 244, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422517.25, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 245054, "raw": "0000"}
+{"t": 1796422517.557, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 245, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422518.171, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 246056, "raw": "0000"}
+{"t": 1796422518.684, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 246, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422519.298, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 247057, "raw": "0000"}
+{"t": 1796422519.605, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 247, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422519.607, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 24, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422520.325, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 248059, "raw": "0000"}
+{"t": 1796422520.527, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 248, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422521.346, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 249061, "raw": "0000"}
+{"t": 1796422521.346, "kind": "can", "name": "OP_SOH_GNSS", "op": 1025, "src": 6, "cdh_ms": 249062, "raw": "0000000001010000"}
+{"t": 1796422521.346, "kind": "can", "name": "OP_GNSS_POS", "op": 769, "src": 6, "cdh_ms": 249063, "lat_deg": 0.0, "lon_deg": 0.0, "alt_m": 0.0}
+{"t": 1796422521.346, "kind": "can", "name": "OP_GNSS_VEL", "op": 770, "src": 6, "cdh_ms": 249064, "vx_cm_s": 0, "vy_cm_s": 0, "vz_cm_s": 0}
+{"t": 1796422521.551, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 249, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422522.165, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 250063, "raw": "0000"}
+{"t": 1796422522.575, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 250, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422523.189, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 251064, "raw": "0000"}
+{"t": 1796422523.599, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 251, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422524.215, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 252066, "raw": "0000"}
+{"t": 1796422524.522, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 252, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422524.522, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 32, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422525.135, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 253067, "raw": "0000"}
+{"t": 1796422525.544, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 253, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422526.262, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 254069, "raw": "0000"}
+{"t": 1796422526.262, "kind": "can", "name": "OP_SOH_GNSS", "op": 1025, "src": 6, "cdh_ms": 254070, "raw": "0000000001010000"}
+{"t": 1796422526.262, "kind": "can", "name": "OP_GNSS_POS", "op": 769, "src": 6, "cdh_ms": 254071, "lat_deg": 0.0, "lon_deg": 0.0, "alt_m": 0.0}
+{"t": 1796422526.262, "kind": "can", "name": "OP_GNSS_VEL", "op": 770, "src": 6, "cdh_ms": 254072, "vx_cm_s": 0, "vy_cm_s": 0, "vz_cm_s": 0}
+{"t": 1796422526.67, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 254, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422527.286, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 255071, "raw": "0000"}
+{"t": 1796422527.49, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 255, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422528.411, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 256072, "raw": "0000"}
+{"t": 1796422528.477, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 256, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422529.13, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 257074, "raw": "0000"}
+{"t": 1796422529.537, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 257, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422529.539, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 40, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}
+{"t": 1796422530.152, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 258075, "raw": "0000"}
+{"t": 1796422530.555, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 258, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422531.177, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 259077, "raw": "0000"}
+{"t": 1796422531.177, "kind": "can", "name": "OP_SOH_GNSS", "op": 1025, "src": 6, "cdh_ms": 259078, "raw": "0000000001010000"}
+{"t": 1796422531.177, "kind": "can", "name": "OP_GNSS_POS", "op": 769, "src": 6, "cdh_ms": 259079, "lat_deg": 0.0, "lon_deg": 0.0, "alt_m": 0.0}
+{"t": 1796422531.177, "kind": "can", "name": "OP_GNSS_VEL", "op": 770, "src": 6, "cdh_ms": 259080, "vx_cm_s": 0, "vy_cm_s": 0, "vz_cm_s": 0}
+{"t": 1796422531.483, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 259, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422532.2, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 260079, "raw": "0000"}
+{"t": 1796422532.507, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 260, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422533.224, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 261080, "raw": "0000"}
+{"t": 1796422533.633, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 261, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422534.248, "kind": "can", "name": "OP_HEARTBEAT", "op": 1, "src": 6, "cdh_ms": 262081, "raw": "0000"}
+{"t": 1796422534.453, "kind": "local", "name": "status", "tlm_id": 1, "uptime_s": 262, "state": 0, "error_flags": 0, "mode": "SAFE", "fault": "none"}
+{"t": 1796422534.456, "kind": "local", "name": "link_stats", "tlm_id": 33, "can_forwarded": 48, "can_queue_dropped": 0, "uart_rx_dropped": 0, "frame_crc_errors": 0}

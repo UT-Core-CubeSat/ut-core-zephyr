@@ -27,13 +27,67 @@ Parsers must reject Length > 64, drop frames with a bad CRC, and resync by scann
 | `02` | STATUS_REQ  | none                              | status block |
 | `03` | SET_SETTING | setting_id (u8), value (u16)      | new value (u16) |
 | `04` | STREAM_CTRL | enable (u8), period_ms (u16)      | none |
+| `05` | SET_LED     | led (u8, 0..2), state (u8, 0/1)   | echoes led, state |
+| `06` | CAN_FWD     | enable (u8), op_min (u16), op_max (u16) | none |
+| `07` | TLM_CTRL    | tlm_id (u8), period_ms (u16, 0 = off) | none |
+| `08` | GET_TLM     | tlm_id (u8)                       | the item's block (no id byte) |
+| `09` | GET_CAN     | src (u8, `FF` = any), op (u16)    | latest cached CAN frame block: src, op, cdh_ms, data |
 
 RESPONSE payload is `[cmd_id, status, data...]`. Status: `00` OK, `01` unknown command,
-`02` bad args/length, `03` busy, `04` setting not found or out of range.
+`02` bad args/length, `03` busy, `04` setting not found or out of range, `05` not found
+(GET_CAN has nothing cached for that opcode).
 
 Streaming is off by default and must be off after a reset or lost connection. Minimum period is
 100 ms. TELEMETRY payload is `[tlm_id, data...]`; `01` is the status block
 (uptime_s u32, state u8, error_flags u8 -- placeholder until CDH's real data is defined).
+
+## Telemetry (what comes back from CDH)
+
+Two kinds, both sent as TELEMETRY frames. All streams are off after boot, and STREAM_CTRL(off) is
+the master switch: it stops every item and CAN forwarding (the bridge sends it on disconnect).
+
+**CAN passthrough** (`tlm_id 10`). Every CAN frame CDH receives is copied, undecoded, and
+forwarded if its opcode is inside the range set with CAN_FWD. Payload:
+`[10, src, op(2), cdh_uptime_ms(4), data...]`, data cut at 56 bytes. A new sensor or board needs no
+CDH change, only a laptop decoder. Frames CDH only sends itself are not seen.
+
+**CDH-local items**, streamed with TLM_CTRL or read once with GET_TLM:
+
+| ID   | Item        | Contents |
+|------|-------------|----------|
+| `01` | STATUS      | uptime_s u32, state u8, error_flags u8 |
+| `20` | SETTINGS    | temp_safe_min_c i16, temp_safe_max_c i16, battery_safe_pct u16 |
+| `21` | LINK_STATS  | can_forwarded, can_queue_dropped, uart_rx_dropped, frame_crc_errors (u32 each) |
+
+Minimum period is 100 ms. GET_CAN is the pull fallback for CAN data: CDH keeps the newest frame
+for each of 16 (src, op) pairs.
+
+### Logging and plotting
+
+```
+python board_log.py                                  # all CAN + status + link stats -> cdh_log_<time>.jsonl
+python board_log.py --can 0x300 0x4FF --csv run.csv  # filter opcodes, also write a long-format CSV
+python board_log.py --plot OP_SOH_CORE.temp_c        # live plot (needs: pip install matplotlib)
+```
+
+### Adding a new telemetry item
+
+*Data from another board (CAN).* Add its opcode to `common/ops.h` as usual, then in `telemetry.py`:
+
+```python
+@can_decoder(ops.OP_MY_NEW_OP)
+def _my_new_op(data):
+    (value,) = struct.unpack(">h", data[:2])
+    return {"value": value}
+```
+
+Add a test in `test_telemetry.py`. Nothing changes on CDH. Without a decoder the frame is still
+logged as raw hex.
+
+*A value from CDH itself.* In `apps/CDH/UART/src/main.c`: add a `PKT_TLM_*` id to `packet_link.h`,
+a fill function, and one row in `tlm_items[]`. Then add a `@local_decoder` in `telemetry.py`.
+
+`ops.py` reads opcode names from `common/ops.h`, so names stay in sync automatically.
 
 ## Bridge sketch (`cdh_bridge/`)
 
@@ -101,6 +155,11 @@ python board_client.py ping        # needs the laptop joined to the board's Wi-F
 python board_client.py status
 python board_client.py set 3 500
 python board_client.py stream on 250
+python board_client.py led 2 on    # led0..led2, on/off
+python board_client.py can on 0x300 0x4FF   # forward CAN opcodes (can off to stop)
+python board_client.py tlm 0x20 1000        # stream SETTINGS every second
+python board_client.py get 0x20             # one-shot read of a local item
+python board_client.py getcan 0x410         # latest CAN frame seen for an opcode
 python board_client.py listen 10
 ```
 

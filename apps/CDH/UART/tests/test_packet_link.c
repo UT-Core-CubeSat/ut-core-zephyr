@@ -324,8 +324,32 @@ static void test_push_full_reports_false(void)
 /* Main                                                                */
 /* ------------------------------------------------------------------ */
 
+static void test_can_tlm_pack(void)
+{
+    /* GNSS-style frame: src 6, op 0x301, ts 0x01020304, 3 data bytes. */
+    const uint8_t data[] = {0xAA, 0xBB, 0xCC};
+    const uint8_t want[] = {PKT_TLM_CAN_FRAME, 0x06, 0x03, 0x01, 0x01, 0x02, 0x03, 0x04,
+                            0xAA, 0xBB, 0xCC};
+    uint8_t out[PKT_MAX_PAYLOAD];
+
+    assert(pkt_can_tlm_pack(out, sizeof(out), 6, 0x301, 0x01020304U, data, 3) == sizeof(want));
+    assert(memcmp(out, want, sizeof(want)) == 0);
+
+    /* Too-small destination is rejected. */
+    assert(pkt_can_tlm_pack(out, 10, 6, 0x301, 0, data, 3) == 0);
+
+    /* Oversize data is truncated to the maximum, never overrun. */
+    uint8_t big[64];
+    memset(big, 0x5A, sizeof(big));
+    assert(pkt_can_tlm_pack(out, sizeof(out), 1, 2, 3, big, sizeof(big)) == PKT_MAX_PAYLOAD);
+
+    /* Empty payload is fine. */
+    assert(pkt_can_tlm_pack(out, sizeof(out), 1, 2, 3, NULL, 0) == PKT_CAN_TLM_HDR_LEN);
+}
+
 int main(void)
 {
+    test_can_tlm_pack();
     test_crc();
     test_build_golden();
     test_build_limits();

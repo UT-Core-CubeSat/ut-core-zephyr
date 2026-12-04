@@ -7,6 +7,18 @@ endif
 GITROOT := $(shell git rev-parse --show-toplevel)
 APPPATH := $(shell git rev-parse --show-prefix)
 
+# "make build UART" selects the bench/test variant in UART/ (CDH plus the UART link).
+# Works with any target that uses APPPATH: build, flash, debug, gdb, sim.
+ifneq ($(filter UART,$(MAKECMDGOALS)),)
+APPPATH := $(APPPATH)UART/
+endif
+
+.DEFAULT_GOAL := all
+
+# UART is only a flag word, not a real target (a UART/ directory exists, so mark it phony).
+UART:
+	@:
+
 all: build
 
 build:
@@ -36,6 +48,7 @@ clean:
 help:
 	@echo make help ........ print this help message
 	@echo make build ....... build source for hardware
+	@echo make build UART .. build the bench/test CDH + UART link variant
 	@echo make build-sim ... build source for simulation
 	@echo make flash ....... flashes binary to board
 	@echo make sim ......... launches simulation
@@ -44,4 +57,4 @@ help:
 	@echo make listen ...... launches TCP client to view debug logs
 	@echo make clean ....... removes build files and binaries
 
-.PHONY: all build debug flash sim gdb listen clean help
+.PHONY: UART all build debug flash sim gdb listen clean help

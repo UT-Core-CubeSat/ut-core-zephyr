@@ -13,13 +13,11 @@ set(CONF_FILE ${CMAKE_CURRENT_LIST_DIR}/../prj.conf ${CMAKE_CURRENT_LIST_DIR}/pr
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(cdh_uart)
 
-# apps/CDH/src/main.c is deliberately NOT listed: src/cdh_uart_main.c #includes it. Listing both
+# apps/CDH/src/main.c is deliberately NOT listed: src/main.c #includes it. Listing both
 # would define every symbol twice.
 target_sources(app PRIVATE
-    src/cdh_uart_main.c
+    src/main.c
     src/packet_link.c
-    src/uart_link.c
-    src/cdh_settings.c
     $ENV{ROOT}/common/can_proto.c
 )
 target_include_directories(app PRIVATE
@@ -30,3 +28,7 @@ target_include_directories(app PRIVATE
 
 add_subdirectory($ENV{ROOT}/common ${CMAKE_BINARY_DIR}/common)
 target_link_libraries(app PRIVATE common)
+
+# Tap CDH's CAN receive path without editing flight code: calls to can_decode() in the flight
+# main.c go to __wrap_can_decode() in src/main.c, which copies the frame and then calls the real one.
+zephyr_ld_options(-Wl,--wrap=can_decode)

@@ -1,7 +1,7 @@
 # Planned: bring up the CDH UART link on hardware
 
-Status: the code is written and builds, and the host tests pass, but it has **not been run on the
-board**. This file is the checklist for picking it up. See `README.md` for what the app is.
+Status: brought up on the bench on 2026-12-04. Ping, LED control and CAN passthrough work, with the
+CDH alone and with the GNSS board on CAN. The checklist below is kept as a bring-up reference. See `README.md` for what the app is.
 
 ## Before you start
 - Confirm PC0 and PC1 (LPUART1) are actually broken out and wired on your board. The repo has no
